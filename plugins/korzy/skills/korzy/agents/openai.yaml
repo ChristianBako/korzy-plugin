@@ -2,3 +2,11 @@ interface:
   display_name: "Korzy"
   short_description: "US parcel search and research"
   default_prompt: "Use $korzy to find the parcel at this address and summarize its record."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "korzy"
+      description: "Korzy MCP server for US parcel research"
+      transport: "streamable_http"
+      url: "https://api.korzy.co/mcp"

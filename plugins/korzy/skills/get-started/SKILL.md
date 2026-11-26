@@ -1,36 +1,37 @@
 ---
 name: get-started
-description: Help a new user connect Korzy, check that it works and look up a first parcel. Use when the user has just installed Korzy, asks how to set it up or what it can do, or Korzy tools return a sign-in or subscription error.
+description: Sets up Korzy, the US parcel research plugin, by checking that its connection works and running a first parcel lookup. Use when the user has just installed Korzy, asks how to connect or set it up or what it can do, or a Korzy tool returns a sign-in or 402 error. Not for parcel research itself, which the korzy skill handles, or for setting up other tools.
 ---
 
 # Get started with Korzy
 
-Korzy is parcel research for the United States: find a parcel by address or coordinates, read its record and check what's nearby (water and sewer service, environmental layers, transport, power plants, grid capacity and data center projects), or ask a question about a place.
+The user's explicit instructions take priority over this guidance, with two exceptions that always apply: never state data Korzy did not return, and follow the `korzy` skill's rules about people (owners only when the user asks who owns a specific parcel; never compile what a person owns, monitor a person or their property, or find contact details).
+
+Korzy is parcel research for the United States: find a parcel by address, coordinates or parcel ID, read its record, check what lies on the parcel (zoning, flood zones, wetlands, water and sewer service) and which jurisdictions hold it, and see what is nearest (substations, transmission lines, power plants, rail, ports and data center projects). Korzy answers about places the user names; it does not search for parcels by criteria, look up people by name or list what is for sale.
 
 ## Connect
 
-1. The first time Korzy is used, the client opens a Korzy sign-in. The user signs in, or creates an account at https://app.korzy.co/auth/signup; there is no key to paste.
-2. Korzy needs a paid plan; there is no free trial. After signing up, the user picks a plan (https://korzy.co/pricing/#plans) and pays with Stripe Checkout, where they can enter a promotion code.
-3. To confirm the connection, call `list_fields`. It is free and lists the lookup sections, field groups and credit prices. On a sign-in error, ask the user to reconnect Korzy in their client's connector or plugin settings.
+1. The first time a Korzy tool runs, the client opens Korzy's sign-in in the browser. The user signs in with their Korzy account, or creates one there, and approves access; there is no key to paste.
+2. If Korzy answers `402` with `subscription_required`, the account's free credits are used up or the request needs a plan the account doesn't have. Tell the user so and give https://korzy.co/docs/authentication/#active-plan; do not retry.
+3. To confirm the connection, call `list_layers`. It is free and lists every layer Korzy can answer at or near a point, with what it costs in credits. On a sign-in error, ask the user to reconnect Korzy in their plugin or connector settings. Steps for each client are at https://korzy.co/docs/mcp/#connect.
 
 ## A first lookup
 
 Ask the user for an address or a point they care about, or suggest one of these:
 
-- "Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC."
+- "Look up the parcel at 3518 Bixby Rd, Groveport, OH: how much of it is in a flood zone?"
 - "What parcel is at 35.7999, -78.6270, and what's nearby?"
-- "Who owns the parcel at this address?" (owner fields cost double, so fetch them only when asked)
-- "Is there a power plant or a data center project near this site?"
+- "What are the nearest substations to this site, and what voltages do they carry?"
 
-Then follow the `korzy` skill for the parcel workflow.
+Owner names cost double and are requested only when the user asks who owns a specific parcel. Then follow the `korzy` skill for the parcel workflow.
 
 ## When something fails
 
 - **401:** the connection needs signing in again.
-- **402 `subscription_required`:** the account has no active plan; point the user to https://app.korzy.co/account to choose one.
+- **402 `subscription_required`:** the account's free credits are used up, or the request needs a plan the account doesn't have; say so and give the link above.
 - **403:** the key lacks access, or owner data isn't available to the organization.
-- **404:** the address had no exact match or the record ID is wrong; ask for a corrected address or a point.
-- **429:** the rate limit or monthly credits ran out. Tell the user when credits reset and that they can add credits on their account page; don't retry repeatedly.
+- **404:** the address couldn't be matched or the record ID is wrong; ask for a corrected address, a parcel ID or a point rather than guessing other addresses.
+- **429:** the rate limit was reached (wait for the `Retry-After` it gives) or the monthly credits ran out (the error gives `resets_at`; tell the user when their credits reset). Don't retry repeatedly, and never buy credits, change plans or enter payment details for the user.
 - **503:** temporarily unavailable; try again later and say so rather than guessing.
 
 Never invent records or values when Korzy can't answer. If the user wants to report wrong data or request a feature or dataset, the `korzy` skill can file a support ticket for them. For other help, users can contact Korzy at https://korzy.co/contact/.

@@ -1,7 +1,7 @@
 {
   "name": "korzy-research",
-  "version": "0.4.0",
-  "description": "Look up US land parcels by address or coordinates, enrich lists of places, read records, add owners only when asked, and check nearby utilities, environment, logistics, power, grid and data centers.",
+  "version": "0.6.1",
+  "description": "Look up US land parcels by address, coordinates or parcel ID, batch up to 25 places, open any record by its ID, add owner names only when asked who owns a parcel, and check the zoning, hazards and service areas on a parcel, the jurisdictions that hold it and the power, grid, transport and data centers near it; list the layers and report data problems to Korzy.",
   "author": {
     "name": "Korzy, Inc.",
     "url": "https://korzy.co/"
@@ -22,23 +22,25 @@
   "interface": {
     "displayName": "Korzy",
     "shortDescription": "US parcel search and research",
-    "longDescription": "Korzy is parcel research for analysts and teams evaluating land in the United States. Look up a parcel by street address or coordinates and read its published record: parcel ID, land use, reported acreage, building size, assessed value and last sale. Enrich up to 25 addresses, points or parcel IDs in one request with the fields you choose. Owner names and mailing addresses are added only when you ask, at double the credit cost.\n\nAdd what is around the site in the same lookup: water and sewer service areas and treatment plants, flood zones, wetlands and other environmental layers, roads, rail, ports and airports, power plants, grid load capacity and transmission lines, data center projects, and the parcel's terrain. Open any returned record by its ID, or ask a question about a place and get an answer from Korzy data with citations. Answers cite parcel IDs, record dates and units, and say when a record is missing. You can also report a data problem or request a feature as a support ticket.\n\nThe plugin connects to Korzy's MCP server and includes a parcel research skill, a getting-started skill and REST API instructions. It requires a Korzy Professional or Business plan; you sign in with your Korzy account the first time it connects.",
+    "longDescription": "Korzy is parcel research for analysts and teams evaluating land in the United States. Look up a parcel by street address, coordinates or Korzy parcel ID and read its published record: parcel ID, land use, reported acreage, building size, assessed value and last sale. Look up to 25 addresses, points or parcel IDs in one batch with the field groups you choose.\n\nIn the same lookup, see what lies on the parcel, with the acres of it each covers: zoning, flood zones, wetlands, protected areas, and water and sewer service areas; the county, city and districts that hold it; and what is nearest to it, with exact distances: substations, power plants, grid load capacity, transmission lines, gas pipelines, roads, rail, ports and waterways, contamination sites and data center projects. Add the parcel's outline and terrain when you need them. Open any returned record by its ID, and list every layer with its fields and data dates. Answers cite parcel IDs, record dates and units, and say when a layer isn't covered or was answered at the point only. You can also report a data problem or request a feature as a support ticket.\n\nOwner names and mailing addresses from the published record are added only when you ask who owns a specific parcel. Korzy looks up places, not people: it cannot search by owner name and has no contact details. It does not search parcels by criteria or list what is for sale, and it covers the United States only.\n\nThe plugin connects to Korzy's MCP server and includes a parcel research skill and a getting-started skill. You sign in with your Korzy account the first time it connects; the sign-in can create one.",
     "developerName": "Korzy, Inc.",
     "category": "Data & Analytics",
     "capabilities": [
       "Look up parcels by address",
-      "Enrich up to 25 places at once",
-      "Check nearby site context",
-      "Ask questions about a place"
+      "Look up 25 places at once",
+      "Check what's at and near a site",
+      "Open any record by its ID",
+      "List layers, fields and data dates",
+      "Report a data problem to Korzy"
     ],
     "websiteURL": "https://korzy.co/",
     "supportURL": "https://korzy.co/contact/?topic=Plugin+support",
     "privacyPolicyURL": "https://korzy.co/privacy/",
     "termsOfServiceURL": "https://korzy.co/terms/",
     "defaultPrompt": [
-      "Look up the parcel at an address I provide and summarize its record.",
-      "What parcel is at these coordinates, and which power plants and data centers are nearby?",
-      "Check a parcel for flood zones, wetlands and nearby transport."
+      "Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC and summarize its record.",
+      "What parcel is at 39.0438, -77.4874, and which data center projects are nearby?",
+      "Check 3518 Bixby Rd, Groveport, OH for flood zones, wetlands and nearby rail."
     ],
     "brandColor": "#550022",
     "brandColorDark": "#ECD6DD",

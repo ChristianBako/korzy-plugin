@@ -1,56 +1,14 @@
 # Connect to Korzy
 
-The plugin connects to Korzy's MCP server at `https://api.korzy.co/mcp` (declared in `mcp.json`, and in `.mcp.json` for Claude Code and Codex). The first time your client connects, it opens a Korzy sign-in in your browser; approve access and the client keeps its own token. No API key is needed.
+The plugin connects the assistant to Korzy's MCP server at `https://api.korzy.co/mcp`. It runs no local code.
 
-## Account and plan
+1. Install the plugin, or add the server URL as a connector, in the client's plugin or connector settings. Installation steps for each client are at https://korzy.co/docs/mcp/#connect.
+2. The first time a Korzy tool runs, the client opens Korzy's sign-in in the browser. Sign in with your Korzy account, or create one there, and approve access; the client keeps its own token. No API key is needed.
+3. If Korzy answers `402` with `subscription_required`, the account's free credits are used up or the request needs a plan the account doesn't have: tell the user so and give https://korzy.co/docs/authentication/#active-plan.
+4. To verify, ask the assistant to call `list_layers`. It is free, and a working connection returns every layer with its relations, defaults and credits.
 
-Korzy needs an account with an active plan; there is no free trial.
-
-1. Sign up at https://app.korzy.co/auth/signup.
-2. Choose a plan. Professional and Business include MCP and API access: https://korzy.co/pricing/#plans.
-3. Pay with Stripe Checkout. If you have a promotion code, enter it at checkout.
-
-Without a plan, requests return `402` with `subscription_required`. Manage your plan, credits and API keys at https://app.korzy.co/account.
-
-## Claude Code
-
-From the extracted `korzy-plugin` directory:
-
-```sh
-claude plugin marketplace add ./
-claude plugin install korzy-research@korzy
-```
-
-Or load it for one session with `claude --plugin-dir ./plugins/korzy`. Run `/mcp`, choose `korzy` and sign in. Invoke `/korzy-research:korzy` for the parcel workflow.
-
-## Codex and ChatGPT
-
-From the extracted `korzy-plugin` directory:
-
-```sh
-codex plugin marketplace add ./
-codex plugin add korzy-research@korzy
-```
-
-Restart the session and sign in when prompted. In the ChatGPT desktop app, install Korzy from the Plugins Directory. Invoke `$korzy` in a new session.
-
-## Hermes
-
-Copy the extracted `plugins/korzy` folder to your profile's `plugins/korzy-research` directory (default `~/.hermes/plugins/korzy-research`), then run:
-
-```sh
-hermes plugins list
-hermes plugins enable korzy-research
-```
-
-Use `skills_list` to find the Korzy skill, then `skill_view` to load it.
+If the tools are missing or sign-in fails, reconnect Korzy in the client's plugin or connector settings. Signing in to the Korzy website doesn't connect the assistant; the client needs its own sign-in. The first request after a quiet period can take a little longer.
 
 ## API keys
 
-For automation or a client without browser sign-in, create a key at https://app.korzy.co/account with `mcp:read` (and `api:read` for the REST API at `https://api.korzy.co/v1`) and follow https://korzy.co/docs/mcp/#connect. Keep keys in a secret manager, never in a prompt or a committed file, and don't combine a key with sign-in.
-
-## Verify
-
-Ask the agent to call `list_fields`. It is free, and a working connection returns the lookup sections, field groups and credit prices. Signing in to the Korzy website doesn't connect your agent; the agent needs its own sign-in or key. The first request after a quiet period can take a little longer.
-
-Client guides: [Claude Code plugins](https://code.claude.com/docs/en/plugins), [Codex plugins](https://developers.openai.com/plugins/build/plugins), [Hermes plugins](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins).
+For automation, or a client without browser sign-in, create a key with the `mcp:read` scope (and `api:read` for the REST API at `https://api.korzy.co/v1`) on your Korzy account page, as https://korzy.co/docs/authentication/#api-keys describes, and send it as a bearer token (https://korzy.co/docs/mcp/#connect). Keep keys in a secret manager, never in a prompt or a committed file, and don't combine a key with sign-in.

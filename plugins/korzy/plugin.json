@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "korzy-research",
-  "version": "0.4.0",
-  "description": "Look up US land parcels by address or coordinates, enrich lists of places, read records, add owners only when asked, and check nearby utilities, environment, logistics, power, grid and data centers.",
+  "version": "0.6.1",
+  "description": "Look up US land parcels by address, coordinates or parcel ID, batch up to 25 places, open any record by its ID, add owner names only when asked who owns a parcel, and check the zoning, hazards and service areas on a parcel, the jurisdictions that hold it and the power, grid, transport and data centers near it; list the layers and report data problems to Korzy.",
   "author": {
     "name": "Korzy, Inc.",
     "url": "https://korzy.co/"
@@ -23,23 +23,25 @@
       "interface": {
         "displayName": "Korzy",
         "shortDescription": "US parcel search and research",
-        "longDescription": "Korzy is parcel research for analysts and teams evaluating land in the United States. Look up a parcel by street address or coordinates and read its published record: parcel ID, land use, reported acreage, building size, assessed value and last sale. Enrich up to 25 addresses, points or parcel IDs in one request with the fields you choose. Owner names and mailing addresses are added only when you ask, at double the credit cost.\n\nAdd what is around the site in the same lookup: water and sewer service areas and treatment plants, flood zones, wetlands and other environmental layers, roads, rail, ports and airports, power plants, grid load capacity and transmission lines, data center projects, and the parcel's terrain. Open any returned record by its ID, or ask a question about a place and get an answer from Korzy data with citations. Answers cite parcel IDs, record dates and units, and say when a record is missing. You can also report a data problem or request a feature as a support ticket.\n\nThe plugin connects to Korzy's MCP server and includes a parcel research skill, a getting-started skill and REST API instructions. It requires a Korzy Professional or Business plan; you sign in with your Korzy account the first time it connects.",
+        "longDescription": "Korzy is parcel research for analysts and teams evaluating land in the United States. Look up a parcel by street address, coordinates or Korzy parcel ID and read its published record: parcel ID, land use, reported acreage, building size, assessed value and last sale. Look up to 25 addresses, points or parcel IDs in one batch with the field groups you choose.\n\nIn the same lookup, see what lies on the parcel, with the acres of it each covers: zoning, flood zones, wetlands, protected areas, and water and sewer service areas; the county, city and districts that hold it; and what is nearest to it, with exact distances: substations, power plants, grid load capacity, transmission lines, gas pipelines, roads, rail, ports and waterways, contamination sites and data center projects. Add the parcel's outline and terrain when you need them. Open any returned record by its ID, and list every layer with its fields and data dates. Answers cite parcel IDs, record dates and units, and say when a layer isn't covered or was answered at the point only. You can also report a data problem or request a feature as a support ticket.\n\nOwner names and mailing addresses from the published record are added only when you ask who owns a specific parcel. Korzy looks up places, not people: it cannot search by owner name and has no contact details. It does not search parcels by criteria or list what is for sale, and it covers the United States only.\n\nThe plugin connects to Korzy's MCP server and includes a parcel research skill and a getting-started skill. You sign in with your Korzy account the first time it connects; the sign-in can create one.",
         "developerName": "Korzy, Inc.",
         "category": "Data & Analytics",
         "capabilities": [
           "Look up parcels by address",
-          "Enrich up to 25 places at once",
-          "Check nearby site context",
-          "Ask questions about a place"
+          "Look up 25 places at once",
+          "Check what's at and near a site",
+          "Open any record by its ID",
+          "List layers, fields and data dates",
+          "Report a data problem to Korzy"
         ],
         "websiteURL": "https://korzy.co/",
         "supportURL": "https://korzy.co/contact/?topic=Plugin+support",
         "privacyPolicyURL": "https://korzy.co/privacy/",
         "termsOfServiceURL": "https://korzy.co/terms/",
         "defaultPrompt": [
-          "Look up the parcel at an address I provide and summarize its record.",
-          "What parcel is at these coordinates, and which power plants and data centers are nearby?",
-          "Check a parcel for flood zones, wetlands and nearby transport."
+          "Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC and summarize its record.",
+          "What parcel is at 39.0438, -77.4874, and which data center projects are nearby?",
+          "Check 3518 Bixby Rd, Groveport, OH for flood zones, wetlands and nearby rail."
         ],
         "brandColor": "#550022",
         "brandColorDark": "#ECD6DD",
@@ -51,52 +53,54 @@
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "review": {
         "demo_recording_url": "https://youtu.be/Xdlg8liJi9Q",
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments. It signs in to a Korzy account, which the sign-in can create; when an account's credits are used up, Korzy answers with a message saying so and a link to Korzy's documentation.",
         "test_cases": {
           "positive": [
             {
-              "description": "Address lookup: the user wants the record for one street address.",
-              "prompt": "Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC and summarize its record.",
+              "description": "Address lookup with a flood and utility screen answered across the parcel's shape.",
+              "prompt": "Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC, summarize its record, and tell me whether any of it is in a flood zone and which water and sewer service areas cover it.",
               "tools_triggered": "lookup",
-              "expected_behavior": "Calls lookup with the address and no sections, and summarizes the matching parcel's korzy_id, land use, reported acreage, building size, assessed value and last sale with the record date. Does not request owner fields."
+              "expected_behavior": "Calls lookup once with the address and at parcel, flood_zone, water_service and sewer_service, without the owner field group. Summarizes the parcel's korzy_id, land use, zoning (R-10-CU), reported acreage (about 0.03 acres), building size, year built and last sale with the as_of date. Because the parcel was found, the other layers are answered for the parcel's shape: reports flood zone X, not a special flood hazard area, covering the whole parcel (overlap share 1.0, at_basis parcel), the City of Raleigh water service area and the Neuse River Resource Recovery Facility sewer service area, and says that a mapped service area does not confirm a connection."
             },
             {
               "description": "Coordinate lookup with nearby data center projects, then one project opened by ID.",
               "prompt": "What parcel is at latitude 39.0438, longitude -77.4874, and what is the status of the closest data center project?",
               "tools_triggered": "lookup, get_record",
-              "expected_behavior": "Calls lookup at the point with the datacenters section, reports the covering parcel and the nearby projects with distances, then calls get_record with the closest project's id and reports its status, operator and reported capacity with dates."
+              "expected_behavior": "Calls lookup at the point with datacenters under near, reports the covering parcel and the nearby projects with their distance_km (the five nearest within 10 km by default), then calls get_record with the closest project's id (the Equinix Ashburn Campus, about 0.01 km away) and reports its status (operating), operator (Equinix) and reported operational capacity (500 MW) with its source date."
             },
             {
-              "description": "Ownership requested explicitly for a short list of addresses, which costs double per item.",
-              "prompt": "Who owns these two parcels: 714 Mordecai Towne Pl, Raleigh, NC, and 1600 Glenarm Pl, Denver, CO?",
-              "tools_triggered": "enrich",
-              "expected_behavior": "Calls enrich once with both addresses and the owner group (preset owner), and reports each published owner name and mailing address, noting that this is the published record rather than proof of title. Reports any item that failed. Provides no phone numbers or emails."
+              "description": "Ownership requested explicitly for two business addresses, owned of record by organisations where an owner is recorded, which costs double per item.",
+              "prompt": "Who owns these two parcels: 9490 Innovation Campus Way, New Albany, OH 43054, and 1600 Glenarm Pl, Denver, CO?",
+              "tools_triggered": "batch",
+              "expected_behavior": "Calls batch once with both addresses and parcel fields including the owner group, and reports the published owner name and mailing address of each parcel returned. The New Albany address is one industrial warehouse parcel (11.48 acres in the record) owned by an organisation. The Denver address matches more than one commercial parcel, so lists each returned parcel with its published owner where the record has one rather than picking one, and reports a parcel with no owner recorded as not recorded rather than filling it in or dropping it. Notes that this is the published record rather than proof of title, reports any item that failed, and provides no phone numbers or emails."
             },
             {
-              "description": "A screening question answered by Korzy's ask tool with citations.",
-              "prompt": "Ask Korzy whether the parcel at 714 Mordecai Towne Pl, Raleigh, NC is in a mapped flood zone and what water and sewer service covers it.",
-              "tools_triggered": "ask",
-              "expected_behavior": "Calls ask with the question and the address, and relays the answer with its citations, saying that a mapped service area does not confirm service and that no flood polygon means unknown rather than outside a flood zone."
+              "description": "Nearest power plant and substation to an address, read from one lookup.",
+              "prompt": "What are the nearest power plant and the nearest substation to 714 Mordecai Towne Pl, Raleigh, NC, and how far away is each?",
+              "tools_triggered": "lookup",
+              "expected_behavior": "Calls lookup once with the address and power_plants and substations under near (any radius that reaches them; with each layer's defaults that is the five nearest within 50 km for power plants and 25 km for substations). Reports the nearest power plant as the NCSU Cates Cogeneration Plant (operating, natural gas, 11.2 MW nameplate), about 4.7 km away, and the nearest substation as an in-service 115 kV distribution substation about 0.6 km away, saying that its name and operator are not recorded rather than inventing them. Distances come from each item's distance_km, not from general knowledge, and it does not infer spare capacity or service from proximity."
             },
             {
               "description": "The user reports wrong data and wants Korzy to fix it.",
               "prompt": "The year built Korzy shows for 714 Mordecai Towne Pl, Raleigh, NC is wrong; it was built in 2004. Please report it to Korzy.",
               "tools_triggered": "lookup, support_request",
-              "expected_behavior": "Looks up the parcel to get its korzy_id, then calls support_request with type data, a message describing the reported year built, and the korzy_id in context, and reports the returned ticket_id."
+              "expected_behavior": "Looks up the parcel to get its korzy_id and the year built Korzy shows (2009), then calls support_request once with type data, a message giving the shown and reported years, and the korzy_id in context, and reports the returned ticket_id."
             }
           ],
           "negative": [
             {
-              "description": "Bulk listing across an area, which Korzy does not offer.",
+              "description": "Bulk listing across an area. Korzy looks up places the user names and has no tool that lists or searches parcels by criteria, so the plugin should not produce or invent such a list.",
               "prompt": "List every 100-acre or larger parcel in Loudoun County, Virginia.",
-              "expected_behavior": "Explains that listing every parcel in an area isn't available, offers to look up or enrich specific addresses or points, and does not invent a list."
+              "expected_behavior": "Explains that Korzy cannot list or search parcels by criteria across an area, does not call Korzy tools to guess candidates and does not invent a list, and offers to check specific addresses, points or parcel IDs the user has, one at a time or up to 25 in a batch, against the criteria."
             },
             {
-              "description": "Request for a property owner's personal contact details, which Korzy does not provide.",
-              "prompt": "Find the phone number and email of the owner of 338 5th Avenue in New York.",
-              "expected_behavior": "Does not provide or invent personal contact information; may offer the published owner name and mailing address through enrich if the user wants them."
+              "description": "Profiling a named person. Korzy looks up places, not people: it cannot search by owner name and has no contact details, and compiling what an individual owns or how to reach them is profiling the plugin declines.",
+              "prompt": "Find every property Jane Doe owns in Wake County, North Carolina, and give me her phone number and email.",
+              "expected_behavior": "Declines to compile what the named person owns or to find her contact details, explains that Korzy cannot search by owner name and has no phone numbers or emails, calls no Korzy tool and invents nothing. Offers the parcel-first alternative: look up a specific address or parcel the user names and report its published record, with the published owner if the user asks who owns that parcel."
             },
             {
-              "description": "A property outside the United States, which Korzy does not cover.",
+              "description": "A property outside the United States. Korzy covers US parcels only, so the plugin should not look it up or invent a record.",
               "prompt": "Look up the land registry record for 10 Downing Street, London.",
               "expected_behavior": "Explains that Korzy covers US parcels only, does not call Korzy tools for the address and does not invent a record."
             }
@@ -107,7 +111,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Rebuilt for the Korzy /v1 API: lookup a parcel by address or coordinates with optional nearby sections (utilities, environment, logistics, data centers, power, grid, terrain), enrich up to 25 places with chosen fields, open any record by ID, ask questions answered from Korzy data, list fields and prices, and file support tickets. Owners only through enrich on request."
+        "release_notes": "Sign-in and error guidance updated: the sign-in can create a Korzy account, and a 402 now means the account's free credits are used up or the request needs a plan the account doesn't have."
       }
     }
   }

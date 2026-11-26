@@ -1,8 +1,8 @@
 # Korzy plugin
 
-Parcel research for Claude Code, Codex and Hermes. Find a US land parcel by street address or coordinates, read its record, enrich up to 25 places at once, add owner names only when you ask, check nearby utilities, environmental layers, logistics, power plants, grid capacity and data center projects, and ask questions answered from Korzy data. The plugin runs no local code: it connects your agent to Korzy's MCP server at `https://api.korzy.co/mcp`, and you sign in with your Korzy account the first time it connects.
+Parcel research for Claude Code, Codex and Hermes. Give it a US street address or coordinates and ask what is there and what is nearby: the parcel and its record, jurisdictions and zoning, flood zones and other environmental layers, water and sewer service, power plants, transmission, grid capacity, rail and other logistics, and data center projects. Look up to 25 places at once and add owner names only when you ask who owns a parcel. The plugin runs no local code: it connects your agent to Korzy's MCP server at `https://api.korzy.co/mcp`, and you sign in with your Korzy account the first time it connects.
 
-Korzy requires a paid plan. Sign up at [app.korzy.co](https://app.korzy.co/auth/signup) and see [pricing](https://korzy.co/pricing/).
+Signing in creates a Korzy account if you don't have one; see [korzy.co/docs/authentication](https://korzy.co/docs/authentication/#active-plan).
 
 ## Install
 
@@ -20,7 +20,7 @@ codex plugin marketplace add ./korzy-plugin
 codex plugin add korzy-research@korzy
 ```
 
-Hermes and other clients: see [connection setup](plugins/korzy/skills/korzy/references/connection.md). The plugin itself is in [`plugins/korzy`](plugins/korzy).
+Hermes and other clients: see the [installation steps for each client](https://korzy.co/docs/mcp/#connect). The plugin itself is in [`plugins/korzy`](plugins/korzy).
 
 Documentation: [korzy.co/docs/mcp](https://korzy.co/docs/mcp/). Support: [korzy.co/contact](https://korzy.co/contact/?topic=Plugin+support). [Privacy](https://korzy.co/privacy/) and [terms](https://korzy.co/terms/).
 
