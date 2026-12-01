@@ -1,7 +1,7 @@
 {
   "name": "korzy-research",
   "displayName": "Korzy",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Look up US land parcels by address, coordinates or parcel ID, batch up to 25 places, open any record by its ID, add owner names only when asked who owns a parcel, and check the zoning, hazards and service areas on a parcel, the jurisdictions that hold it and the power, grid, transport and data centers near it; list the layers and report data problems to Korzy.",
   "author": {
     "name": "Korzy, Inc.",

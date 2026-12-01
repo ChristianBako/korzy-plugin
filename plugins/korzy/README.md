@@ -25,4 +25,4 @@ Try: “Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC and tell me wha
 
 Documentation: [korzy.co/docs/mcp](https://korzy.co/docs/mcp/). Support: [korzy.co/contact](https://korzy.co/contact/?topic=Plugin+support). [Privacy policy](https://korzy.co/privacy/) and [terms of service](https://korzy.co/terms/).
 
-Package version 0.6.1, plugin ID `korzy-research`, released under the MIT License.
+Package version 0.6.2, plugin ID `korzy-research`, released under the MIT License.
