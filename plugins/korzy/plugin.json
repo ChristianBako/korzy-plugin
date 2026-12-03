@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "korzy-research",
-  "version": "0.6.2",
-  "description": "Look up US land parcels by address, coordinates or parcel ID, batch up to 25 places, open any record by its ID, add owner names only when asked who owns a parcel, and check the zoning, hazards and service areas on a parcel, the jurisdictions that hold it and the power, grid, transport and data centers near it; list the layers and report data problems to Korzy.",
+  "version": "0.6.3",
+  "description": "Look up published US property, parcel and site records by address, coordinates or parcel ID (up to 25 at once): land use, acreage, assessed value, sales, terrain, ownership when asked who owns a parcel, zoning, flood zones, wetlands, hazards, jurisdictions, water and sewer service, and nearby substations, transmission lines, power plants, grid capacity, pipelines, transport and data centers; open records by ID, list layers and report data issues.",
   "author": {
     "name": "Korzy, Inc.",
     "url": "https://korzy.co/"
@@ -22,7 +22,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Korzy",
-        "shortDescription": "US parcel search and research",
+        "shortDescription": "US property & parcel research",
         "longDescription": "Korzy is parcel research for analysts and teams evaluating land in the United States. Look up a parcel by street address, coordinates or Korzy parcel ID and read its published record: parcel ID, land use, reported acreage, building size, assessed value and last sale. Look up to 25 addresses, points or parcel IDs in one batch with the field groups you choose.\n\nIn the same lookup, see what lies on the parcel, with the acres of it each covers: zoning, flood zones, wetlands, protected areas, and water and sewer service areas; the county, city and districts that hold it; and what is nearest to it, with exact distances: substations, power plants, grid load capacity, transmission lines, gas pipelines, roads, rail, ports and waterways, contamination sites and data center projects. Add the parcel's outline and terrain when you need them. Open any returned record by its ID, and list every layer with its fields and data dates. Answers cite parcel IDs, record dates and units, and say when a layer isn't covered or was answered at the point only. You can also report a data problem or request a feature as a support ticket.\n\nOwner names and mailing addresses from the published record are added only when you ask who owns a specific parcel. Korzy looks up places, not people: it cannot search by owner name and has no contact details. It does not search parcels by criteria or list what is for sale, and it covers the United States only.\n\nThe plugin connects to Korzy's MCP server and includes a parcel research skill and a getting-started skill. You sign in with your Korzy account the first time it connects; the sign-in can create one.",
         "developerName": "Korzy, Inc.",
         "category": "Data & Analytics",
@@ -111,7 +111,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Updated plugin icons to clean white background matching korzy.co."
+        "release_notes": "Improved skill trigger descriptions, onboarding examples and implicit invocation policy so assistants invoke Korzy automatically on US property, parcel and site questions without needing Korzy named."
       }
     }
   }

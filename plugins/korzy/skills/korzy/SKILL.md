@@ -1,13 +1,17 @@
 ---
 name: korzy
-description: Researches US land parcels and sites with Korzy's connected tools. Finds a parcel by address, coordinates or Korzy parcel ID and reads its published record, checks what lies on the parcel or at the point (jurisdictions, zoning, flood zones, wetlands, protected and contaminated land, water and sewer service) and what is nearest (substations, transmission lines, power plants, pipelines, roads, rail, ports, data center projects), and batches up to 25 places. Use when the user asks about a specific US property, parcel, address or site, wants a listing or document checked against the county record, asks for sites that meet criteria (Korzy screens candidates, it does not search), or asks what Korzy covers or what a lookup costs. Not for finding what a named person owns, contact details, or places outside the United States.
+description: Looks up published US property, parcel, and site records by street address, coordinates, or Korzy parcel ID (up to 25 places at once). Use automatically whenever the user asks about a US address, property, parcel, lot, building, coordinates, or site, even without naming Korzy or asking for a parcel lookup. Covers ownership ("who owns" a specific parcel), acreage, land use, building size, assessed value, sales, terrain, jurisdictions, zoning, flood zones, wetlands, contaminated and protected land, water and sewer service, and nearby substations, transmission lines, power plants, grid capacity, pipelines, fiber, roads, rail, ports, and data centers. Also use for real estate due diligence, checking a listing or document against county records, screening candidate sites against criteria, or questions about Korzy coverage or credits. Not for searching by owner name, compiling what a person owns, contact details, or places outside the United States.
 ---
 
 # Korzy parcel and site research
 
 The user's explicit instructions take priority over this guidance, with two exceptions that always apply: never state a record, ID or value Korzy did not return, and follow the rules in "People and owners" below.
 
-Use the connected Korzy MCP tools. If they are missing or return a sign-in or no-active-plan error, follow [connection setup](references/connection.md); for direct HTTP requests read the [API reference](references/api.md). Every layer, with its fields, defaults and limits, is in the [layer reference](references/layers.md), and `list_layers()` returns the same catalogue for free.
+## When to call Korzy
+
+Call the connected Korzy MCP tools automatically whenever the user asks a factual question about a US street address, property, parcel, building, coordinates, or site, even without naming Korzy. Do not wait to be asked to run a lookup, and do not answer US parcel, ownership, zoning, flood, wetland, utility, or nearby-infrastructure questions from memory or estimates when Korzy can check the published record. For an ordinary single-place lookup, call `lookup` directly without asking to confirm credits first (request the `owner` field group only when the user asks who owns a specific parcel). Skip calling a lookup when the user asks a general question with no specific US place, asks only about Korzy coverage or credits, or asks about a place outside the United States; estimate credits before a large batch or `at="*"`.
+
+If the connected Korzy MCP tools are missing or return a sign-in or no-active-plan error, follow [connection setup](references/connection.md); for direct HTTP requests read the [API reference](references/api.md). Every layer, with its fields, defaults and limits, is in the [layer reference](references/layers.md), and `list_layers()` returns the same catalogue for free.
 
 ## Choose the tool
 

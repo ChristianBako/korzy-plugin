@@ -17,11 +17,11 @@ Korzy is parcel research for the United States: find a parcel by address, coordi
 
 ## A first lookup
 
-Ask the user for an address or a point they care about, or suggest one of these:
+Once connected, the user can ask naturally about any US street address, property, parcel, or coordinates, without needing to name Korzy, and the `korzy` skill will look up the published records. Ask the user for an address or a point they care about, or suggest one of these:
 
-- "Look up the parcel at 3518 Bixby Rd, Groveport, OH: how much of it is in a flood zone?"
+- "Is 3518 Bixby Rd, Groveport, OH in a flood zone, and how many acres is the parcel?"
 - "What parcel is at 35.7999, -78.6270, and what's nearby?"
-- "What are the nearest substations to this site, and what voltages do they carry?"
+- "What are the nearest substations to 9490 Innovation Campus Way, New Albany, OH, and what voltages do they carry?"
 
 Owner names cost double and are requested only when the user asks who owns a specific parcel. Then follow the `korzy` skill for the parcel workflow.
 
