@@ -6,20 +6,18 @@ Parcel research for the United States. Find a land parcel by street address, coo
 
 - `skills/korzy`: the parcel research workflow for Korzy's five MCP tools (`lookup`, `batch`, `get_record`, `list_layers`, `support_request`), with [connection setup](skills/korzy/references/connection.md).
 - `skills/get-started`: connecting an account and a first lookup.
-- The MCP server configuration: Korzy's server at `https://api.korzy.co/mcp`.
+- The Korzy MCP server connection.
 
 ## What it sends, and where
 
-The plugin runs no local code and contains no scripts or hooks. The assistant calls only Korzy's MCP server at `https://api.korzy.co/mcp` over HTTPS with the addresses, coordinates and record IDs you ask about, and with the text of a support ticket you approve before it is sent.
+The plugin runs no local code and contains no scripts or hooks. The assistant calls only Korzy's connected MCP server over HTTPS with the addresses, coordinates and record IDs you ask about, and with the text of a support ticket you approve before it is sent.
 
 Results can include the published owner name and mailing address of a parcel when you ask who owns it.
 
 ## Sign-in
 
-The first time a Korzy tool runs, your client opens Korzy's sign-in in the browser; sign in with your Korzy account, or create one there, and approve access. The client stores its own token, and no API key is needed. Installation steps for each client: [korzy.co/docs/mcp](https://korzy.co/docs/mcp/#connect).
+The first time a Korzy tool runs, your client opens Korzy's sign-in in the browser; sign in with your Korzy account, or create one there, and approve access. No API key is needed.
 
 Try: “Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC and tell me what's nearby.”
 
-Documentation: [korzy.co/docs/mcp](https://korzy.co/docs/mcp/). Support: [korzy.co/contact](https://korzy.co/contact/?topic=Plugin+support). [Privacy policy](https://korzy.co/privacy/) and [terms of service](https://korzy.co/terms/).
-
-Package version 0.6.5, plugin ID `korzy-research`, released under the MIT License.
+Package version 0.6.6, plugin ID `korzy-research`, released under the MIT License.
