@@ -4,7 +4,7 @@ Parcel research for the United States. Find a land parcel by street address, coo
 
 ## What it includes
 
-- `skills/korzy`: the parcel research workflow for Korzy's five MCP tools (`lookup`, `batch`, `get_record`, `list_layers`, `support_request`), with [connection setup](skills/korzy/references/connection.md), a [REST API reference](skills/korzy/references/api.md) and a [layer reference](skills/korzy/references/layers.md) generated from Korzy's layer catalogue.
+- `skills/korzy`: the parcel research workflow for Korzy's five MCP tools (`lookup`, `batch`, `get_record`, `list_layers`, `support_request`), with [connection setup](skills/korzy/references/connection.md) and a [REST API reference](skills/korzy/references/api.md).
 - `skills/get-started`: connecting an account and a first lookup.
 - The MCP server configuration: Korzy's server at `https://api.korzy.co/mcp`.
 
@@ -25,4 +25,4 @@ Try: “Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC and tell me wha
 
 Documentation: [korzy.co/docs/mcp](https://korzy.co/docs/mcp/). Support: [korzy.co/contact](https://korzy.co/contact/?topic=Plugin+support). [Privacy policy](https://korzy.co/privacy/) and [terms of service](https://korzy.co/terms/).
 
-Package version 0.6.3, plugin ID `korzy-research`, released under the MIT License.
+Package version 0.6.4, plugin ID `korzy-research`, released under the MIT License.

@@ -9,9 +9,9 @@ The user's explicit instructions take priority over this guidance, with two exce
 
 ## When to call Korzy
 
-Call the connected Korzy MCP tools automatically whenever the user asks a factual question about a US street address, property, parcel, building, coordinates, or site, even without naming Korzy. Do not wait to be asked to run a lookup, and do not answer US parcel, ownership, zoning, flood, wetland, utility, or nearby-infrastructure questions from memory or estimates when Korzy can check the published record. For an ordinary single-place lookup, call `lookup` directly without asking to confirm credits first (request the `owner` field group only when the user asks who owns a specific parcel). Skip calling a lookup when the user asks a general question with no specific US place, asks only about Korzy coverage or credits, or asks about a place outside the United States; estimate credits before a large batch or `at="*"`.
+Call the connected Korzy MCP tools automatically whenever the user asks about a US street address, property, parcel, building, coordinates, or site, even without naming Korzy. Do not answer US parcel, ownership, zoning, flood, wetland, utility, or nearby-infrastructure questions from memory when Korzy can check the published record. For an ordinary single-place lookup, call `lookup` directly without asking to confirm credits first (request `owner` only when asked who owns a specific parcel). Skip calling a lookup when no specific US place is given, or for places outside the United States; estimate credits before a large batch or `at="*"`.
 
-If the connected Korzy MCP tools are missing or return a sign-in or no-active-plan error, follow [connection setup](references/connection.md); for direct HTTP requests read the [API reference](references/api.md). Every layer, with its fields, defaults and limits, is in the [layer reference](references/layers.md), and `list_layers()` returns the same catalogue for free.
+If tools are missing or return a sign-in or 402 error, follow [connection setup](references/connection.md); for direct HTTP requests read the [API reference](references/api.md). Call `list_layers()` (free) for every layer's fields, defaults, limits, credits and data dates.
 
 ## Choose the tool
 
@@ -23,11 +23,11 @@ If the connected Korzy MCP tools are missing or return a sign-in or no-active-pl
 
 ## Find the place
 
-- **Address:** look it up once, with street, city and state or ZIP: `lookup(address="3518 Bixby Rd, Groveport, OH", at=["parcel"])`. The answer's `address` gives `matched` and `match` (`exact`, `approximate` or `ambiguous`; the best candidate is answered, and `candidates` lists every candidate, best first). Say which address was matched when it is not exact, and check the candidates when they differ in a way that matters (another street with a similar name).
-- **No match** (`404 address_not_found`, refunded): retry at most once, with the same street address and only the state or ZIP, since mailing city names often differ from the place. Do not guess other house numbers, streets or spellings; guessed addresses mostly fail and each try costs a call. Then tell the user and ask for a parcel ID, coordinates or a corrected address.
+- **Address:** look it up once with street, city and state or ZIP: `lookup(address="3518 Bixby Rd, Groveport, OH", at=["parcel"])`. `address` returns `matched`, `match` (`exact`, `approximate` or `ambiguous`; best candidate answered) and `candidates`. Note the matched address when not exact and check candidates if another street could match.
+- **No match** (`404 address_not_found`, refunded): retry at most once with the same street address and only the state or ZIP. Do not guess other numbers, streets or spellings; ask the user for a parcel ID, coordinates or a corrected address.
 - **Coordinates:** `lookup(point={"longitude": -82.9105, "latitude": 39.8700}, at=["parcel"])`, WGS84 decimal degrees. To name a point, add `near={"addresses": {"limit": 3}}`.
-- **Parcel ID:** `batch(items=[{"korzy_id": "39049-2005c561e85ae1fe8a26"}], at=["parcel", "flood_zone"])` normally answers for that parcel's own shape; check `at_basis`. Only Korzy's `korzy_id` works this way; a county parcel number (`parcelid`) is a field of the record, not a lookup key.
-- `at.parcel` lists every parcel covering the point (condominium units together, up to 20). When several fit, show them and ask which one.
+- **Parcel ID:** `batch(items=[{"korzy_id": "39049-2005c561e85ae1fe8a26"}], at=["parcel", "flood_zone"])` normally answers for that parcel's shape; check `at_basis`. Only `korzy_id` works as a lookup key, not a county `parcelid`.
+- `at.parcel` lists every parcel covering the point (condo units together, up to 20). When several fit, show them and ask which one.
 
 ## Ask for the parcel so area layers cover the whole site
 
@@ -35,10 +35,10 @@ For any question about a property or site, put `"parcel"` in `at` with the layer
 
 Read a parcel answer this way:
 
-- An item of a layer answered for the parcel has `at_point` (whether it holds the lookup point) and `overlap` with `acres` and `share` of the parcel (of the parcels' combined area when several cover the point; null for lines and points). An item with `at_point: false` lies on another part of the parcel. Say so with acres: "the lookup point is in zone X, and 5.139 acres (15%) of the parcel are in zone AE". Never describe a whole parcel by the zone at its point. Items of a layer answered at the point have these null or absent.
-- `at_basis` gives each layer's basis. `"basis": "parcel"` comes with `count` (every feature found) and `overlap_acres` (the acres of the parcel they cover together, overlaps counted once; null when none of the items is an area: lines, points, or a count of 0). A list holds at most 20 items, largest overlap first: use `count` and `overlap_acres` for totals, never the visible items or the sum of their acres, and say how many were found when `count` is larger than the list.
-- `"basis": "point"` means that layer was answered at the lookup point only; its `reason` says why: `partition` (a jurisdiction layer, by design), `parcel_vertices` (a very large or intricate parcel), `dense_area` (too many features around a large parcel), `parcel_late` (the parcel's shape was not ready in time) or `parcel_id_unconfirmed` (a parcel ID item answered at its point). Say the answer covers the point only, give the reason in plain words, and do not extend it to the rest of the parcel. When a parcel ID item comes back `parcel_late`, look the parcel up by its address (the parcel item's `name`, or `parceladdr`) with `"parcel"` in `at` and check the same `korzy_id` comes back, rather than retrying the ID; each retry is charged.
-- `taxacres` is the acreage the published record reports. Overlap acres are measured on the mapped outline (a layer covering the whole parcel shows its area in `at_basis.<layer>.overlap_acres`). Give `taxacres` as the record's acreage; when the outline differs by more than about a tenth, give both figures and say Korzy cannot tell which is right.
+- Items on a parcel-basis layer have `at_point` (holds the point) and `overlap` (`acres` and `share`; null for lines/points). When `at_point: false`, the feature lies on another part of the parcel — state it with acres ("lookup point is in zone X; 5.139 acres (15%) of the parcel are in zone AE") and never describe a whole parcel by the point's zone.
+- `at_basis` gives each layer's basis. `"basis": "parcel"` includes `count` (every feature found) and `overlap_acres` (parcel acres covered together, overlaps counted once; null for lines, points or count 0). A list holds at most 20 items, largest overlap first: use `count` and `overlap_acres` for totals, never the visible items or their sum, and note when `count` exceeds the list.
+- `"basis": "point"` means answered at the point only; `reason` says why: `partition` (jurisdiction layer), `parcel_vertices` (very large/intricate parcel), `dense_area` (too many features around a large parcel), `parcel_late` (shape not ready in time) or `parcel_id_unconfirmed`. State that the answer covers the point only, give the reason plainly, and do not extend it to the whole parcel. On `parcel_late` for a parcel ID, look up by the parcel's address (`name` or `parceladdr`) with `"parcel"` in `at` and confirm the same `korzy_id` rather than retrying the ID.
+- Report `taxacres` as the record's acreage; when mapped outline area (`at_basis.<layer>.overlap_acres` on a full-parcel layer) differs by more than ~10%, report both and say Korzy cannot tell which is right.
 
 ## Coverage: unknown is not absence
 
@@ -65,16 +65,15 @@ Only layers with national coverage, and `parcel`, answer an empty list, meaning 
 
 ## Korzy and other sources
 
-Korzy's parcel record comes from published county and state parcel and assessor records. When the user, a listing, a brochure, an article or a web search says something different:
+When another source (listing, brochure, article or web result) disagrees with Korzy's published county/state record:
 
-- State the conflict, with both values and where each comes from, for example "the listing says 22.97 acres; the county record Korzy returns says 11.48 acres, and the parcel's mapped outline measures about 23 acres". Never pick one silently and never repeat the other source's figure as fact.
-- For parcel facts (acreage, land use, value, sale), say which figure is the county record Korzy returns and which is the other source's. Do not call either right or wrong unless Korzy returns evidence that settles it, and give what Korzy shows that bears on it (for acreage, the area of the mapped outline). Suggest the county assessor settle it when the difference matters.
-- Where Korzy is unknown (a layer in `coverage`, a null field), another source's claim stays that source's claim: report it as unconfirmed by Korzy.
-- Keep the two apart in the answer: attribute each fact to Korzy (with the item's `as_of` date) or to the named other source. Do not guess which agency or dataset Korzy's data comes from.
+- State the conflict with both values and sources (e.g. "the listing says 22.97 acres; Korzy's county record says 11.48 acres, and the mapped outline measures about 23 acres"). Never pick one silently.
+- Do not call either right or wrong unless Korzy returns evidence that settles it (such as mapped outline area for acreage); suggest confirming with the county assessor when it matters.
+- Where Korzy is unknown (in `coverage` or null), report the other source's claim as unconfirmed by Korzy. Attribute each fact to Korzy (with `as_of`) or the named other source, and never guess Korzy's upstream agency or dataset.
 
 ## What Korzy cannot do
 
-Korzy answers about places the user gives it. No tool searches parcels by criteria (acreage, zoning, distance to a line), lists the parcels in an area, or says what is for sale or what a property is listed at; Korzy cannot search by owner name, has no phone numbers or emails and covers the United States only. For "find me a site" requests, say this plainly first, then help with what works: screen candidate addresses, points or parcel IDs against the criteria (up to 25 per `batch`), whatever their source: ones the user gives, or ones found while doing what the user asked. If there are none yet, ask the user for some. Label which facts came from Korzy and which from elsewhere, and never present a guessed or unverified address as a site that meets the criteria.
+Korzy answers about places the user gives it. No tool searches parcels by criteria, lists parcels in an area, says what is for sale, searches by owner name, provides contact details, or covers outside the United States. For "find me a site" requests, state this plainly first, then offer to screen candidate addresses, points or parcel IDs (up to 25 per `batch`). Label Korzy facts separately from other sources and never present an unverified address as meeting criteria.
 
 ## Parcel record
 
@@ -101,7 +100,7 @@ A `lookup` costs 1 credit (resolving the address and the parcel with its default
 - **401:** reconnect Korzy in the client.
 - **402 `subscription_required`:** the account's free credits are used up, or the request needs a plan the account doesn't have. Say so, give https://korzy.co/docs/authentication/#active-plan and do not retry.
 - **403:** the key lacks the scope, or owner data is not available to the organization (`owner_data_unavailable`).
-- **404:** `address_not_found` or `record_not_found` (see "No match" above; do not guess a replacement ID), `no_data` (the point is outside the regions Korzy serves), or `not_found` for a batch parcel ID with no point.
+- **404:** `address_not_found` or `record_not_found` (see "No match" above; do not guess a replacement ID), or `not_found` for a batch parcel ID with no point.
 - **422:** correct the arguments the error names; `invalid_layer` means an unknown layer, a layer under a relation it does not support, or a radius or limit above its maximum.
 - **429:** a rate limit says when to retry (`Retry-After`); wait that long. When monthly credits run out the error gives `resets_at`: tell the user when their credits reset rather than retrying. Never buy credits, change plans or enter payment details for the user.
 - **503 or 504 (`unavailable`, a timeout):** temporarily unavailable; try later and say so.

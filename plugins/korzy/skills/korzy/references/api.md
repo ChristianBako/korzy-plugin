@@ -59,7 +59,7 @@ Its answer on 2026-11-19, abridged (`...` marks what is left out):
 - `near.<layer>` has `radius_km`, `limit`, `truncated` (more items lie within the radius than `limit`) and `items`.
 - A layer that can't be answered is listed only in `coverage`, with `status` `not_covered` (no data for this place; refunded), `unavailable` (error or timeout; refunded) or `unknown` (a layer published where available maps nothing here, as with unmapped wetlands, flood areas or sewer service; charged), a `note` and the `relations` it was asked under. None of these is an absence.
 
-Layer IDs, relations, defaults and fields are in the [layer reference](layers.md) and `GET /v1/layers`.
+Layer IDs, relations, defaults and fields are returned by `GET /v1/layers`.
 
 Zoning is answered only where a local zoning map is published and is not a legal zoning determination. A mapped water or sewer service area does not confirm service, and nearby grid capacity or lines don't establish available capacity.
 
@@ -99,7 +99,7 @@ API and MCP requests share the account's credits. Requests spend the plan's mont
 | `401` | Check the key; it may be revoked or expired |
 | `402` | `subscription_required`: the account's free credits are used up, or the request needs a plan the account doesn't have (Ask); see https://korzy.co/docs/authentication/#active-plan |
 | `403` | The key lacks `api:read`, or owner data isn't available to the organization (`owner_data_unavailable`) |
-| `404` | `address_not_found` or `record_not_found`: check the address or ID; don't guess a replacement. `no_data`: the point is outside the regions Korzy serves. `not_found`: a batch parcel ID with no point |
+| `404` | `address_not_found` or `record_not_found`: check the address or ID; don't guess a replacement. `not_found`: a batch parcel ID with no point |
 | `422` | `invalid_request`, `invalid_layer` or `invalid_id`: correct the field the body names |
 | `429` | Wait for `Retry-After`; monthly exhaustion also returns `resets_at`; `support_rate_limited` is a per-organization limit |
 | `503`, `504` | Temporarily unavailable (`unavailable`; 504 is a lookup that timed out); retry after `Retry-After` with backoff |
