@@ -29,7 +29,7 @@ Owner names cost double and are requested only when the user asks who owns a spe
 
 - **401:** the connection needs signing in again.
 - **402 `subscription_required`:** the account's free credits are used up, or the request needs a plan the account doesn't have; say so and give the link above.
-- **403:** the key lacks access, or owner data isn't available to the organization.
+- **403:** the connection lacks access, or owner data isn't available to the organization.
 - **404:** the address couldn't be matched or the record ID is wrong; ask for a corrected address, a parcel ID or a point rather than guessing other addresses.
 - **429:** the rate limit was reached (wait for the `Retry-After` it gives) or the monthly credits ran out (the error gives `resets_at`; tell the user when their credits reset). Don't retry repeatedly, and never buy credits, change plans or enter payment details for the user.
 - **503:** temporarily unavailable; try again later and say so rather than guessing.

@@ -11,7 +11,7 @@ The user's explicit instructions take priority over this guidance, with two exce
 
 Call the connected Korzy MCP tools automatically whenever the user asks about a US street address, property, parcel, building, coordinates, or site, even without naming Korzy. Do not answer US parcel, ownership, zoning, flood, wetland, utility, or nearby-infrastructure questions from memory when Korzy can check the published record. For an ordinary single-place lookup, call `lookup` directly without asking to confirm credits first (request `owner` only when asked who owns a specific parcel). Skip calling a lookup when no specific US place is given, or for places outside the United States; estimate credits before a large batch or `at="*"`.
 
-If tools are missing or return a sign-in or 402 error, follow [connection setup](references/connection.md); for direct HTTP requests read the [API reference](references/api.md). Call `list_layers()` (free) for every layer's fields, defaults, limits, credits and data dates.
+If tools are missing or return a sign-in or 402 error, follow [connection setup](references/connection.md). Call `list_layers()` (free) for every layer's fields, defaults, limits, credits and data dates.
 
 ## Choose the tool
 
@@ -99,7 +99,7 @@ A `lookup` costs 1 credit (resolving the address and the parcel with its default
 
 - **401:** reconnect Korzy in the client.
 - **402 `subscription_required`:** the account's free credits are used up, or the request needs a plan the account doesn't have. Say so, give https://korzy.co/docs/authentication/#active-plan and do not retry.
-- **403:** the key lacks the scope, or owner data is not available to the organization (`owner_data_unavailable`).
+- **403:** the connection lacks access, or owner data is not available to the organization (`owner_data_unavailable`).
 - **404:** `address_not_found` or `record_not_found` (see "No match" above; do not guess a replacement ID), or `not_found` for a batch parcel ID with no point.
 - **422:** correct the arguments the error names; `invalid_layer` means an unknown layer, a layer under a relation it does not support, or a radius or limit above its maximum.
 - **429:** a rate limit says when to retry (`Retry-After`); wait that long. When monthly credits run out the error gives `resets_at`: tell the user when their credits reset rather than retrying. Never buy credits, change plans or enter payment details for the user.
