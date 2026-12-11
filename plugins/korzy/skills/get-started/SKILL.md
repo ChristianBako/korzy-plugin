@@ -19,7 +19,7 @@ Korzy is parcel research for the United States: find a parcel by address, coordi
 
 Once connected, the user can ask naturally about any US street address, property, parcel, or coordinates, without needing to name Korzy, and the `korzy` skill will look up the published records directly. If the user asks to try a demo or sample lookup, run `lookup` immediately on `3518 Bixby Rd, Groveport, OH` (with `at=["parcel", "county", "zoning", "flood_zone", "wetlands", "water_service", "sewer_service"]`) rather than waiting. Otherwise ask for an address or point they care about, or suggest one of these:
 
-- "Look up 714 Mordecai Towne Pl, Raleigh, NC and check its zoning, flood zone, and water and sewer service."
+- "Look up 714 Mordecai Towne Place, Raleigh, North Carolina and check its zoning, flood zone, and water and sewer service."
 - "Is 3518 Bixby Rd, Groveport, OH in a flood zone or wetlands, and how many acres is the parcel?"
 - "What are the nearest substations and transmission lines to 9490 Innovation Campus Way, New Albany, OH 43054?"
 

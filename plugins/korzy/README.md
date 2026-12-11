@@ -10,7 +10,7 @@ Parcel research for the United States. Find a land parcel by street address, coo
 
 ## What it sends, and where
 
-The plugin runs no local code and contains no scripts or hooks. The assistant calls only Korzy's connected MCP server over HTTPS with the addresses, coordinates and record IDs you ask about, and with the text of a support ticket you approve before it is sent.
+The plugin runs no local code and contains no scripts or hooks. The assistant calls only Korzy's connected MCP server over an encrypted connection with the addresses, coordinates and record IDs you ask about, and with the text of a support ticket you approve before it is sent.
 
 Results can include the published owner name and mailing address of a parcel when you ask who owns it.
 
@@ -18,6 +18,6 @@ Results can include the published owner name and mailing address of a parcel whe
 
 The first time a Korzy tool runs, your client opens Korzy's sign-in in the browser; sign in with your Korzy account, or create one there, and approve access. No API key is needed.
 
-Try: “Look up the parcel at 714 Mordecai Towne Pl, Raleigh, NC and tell me what's nearby.”
+Try: “Look up the parcel at 714 Mordecai Towne Place, Raleigh, North Carolina and tell me what's nearby.”
 
-Package version 0.6.6, plugin ID `korzy-research`, released under the MIT License.
+Package version 0.6.7, plugin ID `korzy-research`, released under the MIT License.
